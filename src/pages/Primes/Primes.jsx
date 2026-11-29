@@ -116,7 +116,9 @@ function Primes({ studyState }) {
                     <p>{prime}</p>
                     <p className="p-small-no-margin">{response1.length}/50 chars minimum</p>
                     {box1}
-                    {!box2 && <button className="next-button" onClick={on_button_clicked}>{buttonText}</button> }
+                    {!box2 && 
+                        <button className="next-button" id="next-button" onClick={on_button_clicked}>{buttonText}</button> 
+                    }
                 </div>
                 {box2 && 
                     <div className="box-internal">

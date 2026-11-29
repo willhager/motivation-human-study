@@ -212,7 +212,7 @@ function PostSurvey({ studyState }) {
                                 checked={chatbotUsage === value}
                                 onChange={() => setChatbotUsage(value)}
                                 />
-                                <p>{value}</p>
+                                {/* <p>{value}</p> */}
                                 <p>{chatbot_usage[value-1]}</p>
                             </div>
                             );

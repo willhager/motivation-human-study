@@ -8,6 +8,12 @@ function Waiting({studyState}) {
     const [text, setText] = useState("Thank you for your participation so far. Please wait and the study will continue shortly. This process may take up to 5 minutes before moving on.");
     const navigate = useNavigate();
 
+    useEffect(() => {
+        if (studyState.inConversation) {
+            navigate("/inConversation");
+    }
+    }, [studyState.inConversation]);
+
       useEffect(() => {
             if (!uID) return;
             async function pushUID() {
