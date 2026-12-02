@@ -62,7 +62,7 @@ function PolicyMessaging({studyState}) {
         if (secondsLeft <= 0) {
             localStorage.removeItem(`deadline-${uID}`);
             hadTime();
-            navigate("/conversationbrief", { replace: true, state: { username, uID } });
+            navigate("/conversationbrief", { replace: true, state: { username, uID, insertedID } });
         }
     }, [secondsLeft, navigate, username, uID]);
 

@@ -2,8 +2,8 @@ import {useLocation, useNavigate} from "react-router-dom";
 import { useEffect , useState, useRef} from "react";
 
 function ConversationalSetup({studyState}) {
-    const [enoughSetupTime_setup, setEnoughSetupTime_setup] = useState(false)
-    const enoughSetupTime_setupRef = useRef();
+    const [enoughSetupTime, setenoughSetupTime] = useState(false)
+    const enoughSetupTimeRef = useRef();
     const navigate = useNavigate();
     const state = useLocation();
     const {username, uID, insertedID} = state.state;
@@ -28,7 +28,6 @@ function ConversationalSetup({studyState}) {
     const seconds = secondsLeft_setup % 60;
 
     const hadTime = async () => {
-            console.log(enoughSetupTime_setup);
             try {
                 const res = await fetch(`/.netlify/functions/primes?id=${insertedID}`, {
                     method: "PATCH",
@@ -36,7 +35,7 @@ function ConversationalSetup({studyState}) {
                         "Content-Type": "application/json",
                     },
                     body: JSON.stringify({
-                        enoughSetupTime_setup: enoughSetupTime_setupRef.current,
+                        enoughSetupTime: enoughSetupTimeRef.current,
                         timestamp: new Date().toISOString(),
                     }),
                 });
@@ -78,8 +77,8 @@ function ConversationalSetup({studyState}) {
     }
 
     useEffect(() => {
-        enoughSetupTime_setupRef.current = enoughSetupTime_setup;
-    }, [enoughSetupTime_setup]);
+        enoughSetupTimeRef.current = enoughSetupTime;
+    }, [enoughSetupTime]);
 
 
     return (
@@ -108,7 +107,7 @@ function ConversationalSetup({studyState}) {
                     <p>This page will automatically redirect you to the next part of the study.</p>
                     <div className="row-centered">
                         <p>Check this if you had enough time to read all of the text on this page. Note that this has no effect on your reward and is merely used to help calibrate future iterations of the study.</p>
-                        <input className="input-short" type="checkbox" checked={enoughSetupTime_setup} onChange={e => setEnoughSetupTime_setup(e.target.checked)}></input>
+                        <input className="input-short" type="checkbox" checked={enoughSetupTime} onChange={e => setenoughSetupTime(e.target.checked)}></input>
                     </div>
                 </div>
             </div>
