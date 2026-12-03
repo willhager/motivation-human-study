@@ -47,7 +47,7 @@ function Debrief({ studyState }) {
         <div className="page">
             <div className="box">
                 <div className="box-internal">
-                    <h2>Debrief</h2>
+                    <h2>Study Exit</h2>
                     <p>Thank you for taking part in our experiment! We will review your responses and provide you with payment in the coming days. If you have any comments or concerns, please feel free to reach out to npate@ur.rochester.edu.</p>
                     <p>You may safely exit this page.</p>
 

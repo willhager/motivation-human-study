@@ -178,7 +178,7 @@ function PostSurvey({ studyState }) {
                     </div>
                     <br></br>
 
-                    <p>How credible did the individual with whom you conversed seem in your opinion?</p>
+                    <p>How credible did the individuals with whom you conversed seem in your opinion?</p>
                     <div className="row-centered">
                         {Array.from({ length: 7 }, (_, i) => {
                             const value = i + 1;
