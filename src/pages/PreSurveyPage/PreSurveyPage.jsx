@@ -26,8 +26,6 @@ function PreSurveyPage( { studyState }) {
     }, [studyState.inDemographic]);
     
     const on_button_click = async () => {
-        console.log("study state" + studyState.id)
-        console.log(JSON.stringify(studyState))
         setButtonText("Loading...");
         if (!prolificID || !username) {
             setErrorMessage("Missing Prolific ID or username. Please input these values before continuing.");

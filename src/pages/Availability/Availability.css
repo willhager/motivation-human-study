@@ -1,0 +1,37 @@
+.days-row{
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+}
+
+.day-column{
+    align-items: center;
+    justify-content: center;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+    gap: 0;
+    padding: 0px 3px;
+    flex: 1;
+}
+
+.day-column h3 {
+    margin-bottom: 5px;
+}
+
+.day-interval {
+    background-color: lightgrey;
+    padding: 3px 6px;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.day-interval.marked {
+    background-color: lightgreen;
+}
+
+.day-interval p{
+    margin: 0;
+    padding: 0;
+}

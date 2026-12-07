@@ -41,6 +41,8 @@ function InDemographic( { studyState }) {
 
     const [buttonText, setButtonText] = useState("Continue")
 
+    const [insertedId, setInsertedId] = useState(null);
+
     const likerts_opinion = ["1. Extremely Negative", "2. Moderately Negative", "3. Slightly Negative", "4. Neutral", "5. Slightly Positive", "6. Moderately Positive", "7. Extremely Positive"];
     const ai_knowledge_options = ["Not knowledgeable at all", "A little knowledgeable", "Somewhat knowledgeable", "Moderately knowledgeable", "Decently knowledgeable", "Very knowledgeable", "Expertly knowledgeable"]
     const age_options = ["18-24", "25-34", "35-44", "45-54", "55-64", "65+"]
@@ -63,7 +65,7 @@ function InDemographic( { studyState }) {
         setErrorMessage(null);
         const ok = await save();
         if (ok) {
-            navigate("/completedRegistration");
+            navigate("/Availability", {replace: true, state: {insertedID: ok}});
         }
 
     }
