@@ -42,6 +42,7 @@ export const handler = async (event) => {
 
         if (method === "PATCH") {
             const id = event.queryStringParameters?.id;
+            console.log("insertedId (func):", id);
             if (!id) return sendJson(400, { error: "Missing ID query parameter" });
             const body = event.body ? JSON.parse(event.body) : {};
             const result = await collection().updateOne(
@@ -56,6 +57,6 @@ export const handler = async (event) => {
 
     catch (error){
         console.error(error);
-        return sendJson(500, {error: `Failed to ${method} pages`});
+        return sendJson(500, { error: `Failed to ${method} pages`, detail: error.message });
     }
 }

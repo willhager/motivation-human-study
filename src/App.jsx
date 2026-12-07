@@ -18,6 +18,7 @@ import InConversation from "./pages/InConversation/InConversation";
 
 import "./App.css";
 import InDemographic from "./pages/InDemographic/InDemographic";
+import Availability from "./pages/Availability/Availability";
 import CompletedRegistration from "./pages/CompletedRegistration/CompletedRegistration";
 
 function AppRoutes() {
@@ -69,6 +70,7 @@ function AppRoutes() {
       <Route path="/exit" element={<Exit studyState={studyState}/>}/>
       <Route path="/inConversation" element={<InConversation />}/>
       <Route path="/inDemographic" element={<InDemographic studyState={studyState}/>}/>
+      <Route path="/Availability" element={<Availability studyState={studyState}/>}/>
       <Route path="/completedRegistration" element={<CompletedRegistration/>}/>
     </Routes>
   );
