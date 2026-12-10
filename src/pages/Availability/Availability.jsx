@@ -31,7 +31,7 @@ function Availability({studyState}) {
     };
 
     const intervals = [];
-    for (let i = 12; i < 44; i++) {
+    for (let i = 18; i < 42; i++) {
         intervals.push([toTime(i), toTime(i + 1), false]);
     }
     const [days] = useState(() => getNextBusinessWeek());
@@ -184,7 +184,9 @@ function Availability({studyState}) {
                 <div className="box-internal">
                     <h1>Select Availability</h1>
 
-                    <p>Now, please select your availability over the next week (Mon-Fri) for the study. To mark a time slot as available, simply click the time under the day you wish to mark, and it will turn green. To unmark, click again. Click and drag is also supported to select many blocks at once. Please select all times as if they are in your current time zone. Once you have marked all the times you are available, click "Submit" at the bottom of the page.</p>
+                    <p>Now, please select your availability over the next week (Mon-Fri) for the study. To mark a time slot as available, simply click the time under the day you wish to mark, and it will turn green. To unmark, click again. Click and drag is also supported to select many blocks at once.</p>
+                    <p>Please select all times as if they are in your current time zone. Once you have marked all the times you are available, click "Submit" at the bottom of the page.</p>
+                    ,<h4>Please notice the dates for availability. A researcher will reach out to you regarding coordination for the future study. If you do not meet inclusion criteria, or no other individuals are available at your times, you will not be recruited. You will be compensated for your time submitting this form.</h4>
                     <div className="days-row">
                         {days.map((item, dayIndex) => (
                             <div className="day-column" key={dayIndex}>

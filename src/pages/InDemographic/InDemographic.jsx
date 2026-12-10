@@ -43,7 +43,7 @@ function InDemographic( { studyState }) {
 
     const [insertedId, setInsertedId] = useState(null);
 
-    const likerts_opinion = ["1. Extremely Negative", "2. Moderately Negative", "3. Slightly Negative", "4. Neutral", "5. Slightly Positive", "6. Moderately Positive", "7. Extremely Positive"];
+    const likerts_opinion = ["Extremely Negative", "Moderately Negative", "Slightly Negative", "Neutral", "Slightly Positive", "Moderately Positive", "Extremely Positive"];
     const ai_knowledge_options = ["Not knowledgeable at all", "A little knowledgeable", "Somewhat knowledgeable", "Moderately knowledgeable", "Decently knowledgeable", "Very knowledgeable", "Expertly knowledgeable"]
     const age_options = ["18-24", "25-34", "35-44", "45-54", "55-64", "65+"]
     const gender_options = ["Female", "Male", "Non-Binary", "Prefer not to answer"]
