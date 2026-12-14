@@ -31,7 +31,7 @@ function Availability({studyState}) {
     };
 
     const intervals = [];
-    for (let i = 18; i < 42; i++) {
+    for (let i = 12; i < 44; i++) {
         intervals.push([toTime(i), toTime(i + 1), false]);
     }
     const [days] = useState(() => getNextBusinessWeek());
@@ -143,6 +143,21 @@ function Availability({studyState}) {
         let wednesday = convertAndMergeIntervals(available[2]);
         let thursday = convertAndMergeIntervals(available[3]);
         let friday = convertAndMergeIntervals(available[4]);
+
+        // date submitted
+        let today = new Date();
+        let dd = String(today.getDate()).padStart(2, '0');
+        let mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+        let yyyy = today.getFullYear();
+        let submission_date = mm + "-" + dd + "-" + yyyy
+
+        // date of "monday"
+        const start = new Date();
+        start.setHours(0, 0, 0, 0);
+        const daysUntilMonday = ((8 - start.getDay()) % 7) || 7;
+        start.setDate(start.getDate() + daysUntilMonday);
+        const monday_shown = new Date(start);
+
         setButtonText("Loading");
         try {
             console.log("insertedId (client):", insertedId);
@@ -157,7 +172,9 @@ function Availability({studyState}) {
                         tuesday,
                         wednesday,
                         thursday,
-                        friday
+                        friday,
+                        submission_date,
+                        monday_shown
                     }
                 }),
             });
