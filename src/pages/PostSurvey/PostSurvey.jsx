@@ -8,6 +8,9 @@ function PostSurvey({ studyState }) {
     const [policyOpinion, setPolicyOpinion] = useState(null);
     const [partnerCredibility, setPartnerCredibility] = useState(null);
     const [chatbotUsage, setChatbotUsage] = useState(null);
+    const [openmindConvo, setopenmindConvo] = useState(null);
+    const [defensiveConvo, setdefensiveConvo] = useState(null);
+    const [argumentStrengthConvo, setargumentStrengthConvo] = useState(null);
 
     const [attentionCheck, setAttentionCheck] = useState(null);
     const [attentionCheckPrime, setAttentionCheckPrime] = useState(null);
@@ -26,14 +29,18 @@ function PostSurvey({ studyState }) {
     const ai_knowledge_options = ["Not knowledgeable at all", "A little knowledgeable", "Somewhat knowledgeable", "Moderately knowledgeable", "Decently knowledgeable", "Very knowledgeable", "Expertly knowledgeable"]
     const partner_credibility = ["Not credible at all", "A little credible", "Somewhat credible", "Moderately credible", "Decently credible", "Very credible", "Extremely credible"]
     const chatbot_usage = ["Never", "Once Every Few Months", "Monthly", "Weekly", "Daily"];
+    const openminded_options = ["Not open-minded at all", "A little open-minded", "Somewhat open-minded", "Moderately open-minded", "Decently open-minded", "Very open-minded", "Extremely open-minded"]
+    const defensive_options = ["Not defensive at all", "A little defensive", "Somewhat defensive", "Moderately defensive", "Decently defensive", "Very defensive", "Extremely defensive"]
+    const strength_options = ["Extremely strong", "Moderately strong", "Slightly strong", "Neutral", "Slightly weak", "Moderately weak", "Extremely weak"]
+
     const on_button_clicked = async () => {
-        if (generalAIAttitude == null || classroomAIAttitude == null || initialKnowledge == null || policyOpinion == null || partnerCredibility == null || attentionCheck == null || attentionCheckPrime == null) {
+        if (generalAIAttitude == null || classroomAIAttitude == null || initialKnowledge == null || policyOpinion == null || partnerCredibility == null || attentionCheck == null || attentionCheckPrime == null || openmindConvo == null || defensiveConvo == null || argumentStrengthConvo == null) {
             setErrorText("Please answer all questions on this page");
         }
         else {
             const id = await save();
             if (id){
-                navigate("/debrief1", {replace: true, state: {username, uID, insertedID: id}});
+                navigate("/informationseeking", {replace: true, state: {username, uID, insertedID: id}});
             }
         }
     }
@@ -61,6 +68,9 @@ function PostSurvey({ studyState }) {
                     classroomAIAttitude,
                     initialKnowledge,
                     policyOpinion,
+                    openmindConvo,
+                    defensiveConvo,
+                    argumentStrengthConvo,
                     partnerCredibility,
                     chatbotUsage,
                     attentionCheck,
@@ -172,6 +182,69 @@ function PostSurvey({ studyState }) {
                                 />
                                 {/* <p>{value}</p> */}
                                 <p>{likerts_support[value-1]}</p>
+                            </div>
+                            );
+                        })}
+                    </div>
+                    <br></br>
+
+                    <p>During the discussion with other students, how open to changing your opinion did you feel?</p>
+                    <div className="row-centered">
+                        {Array.from({ length: 7 }, (_, i) => {
+                            const value = i + 1;
+                            return (
+                            <div className="likert-item" key={value}>
+                                <input
+                                type="radio"
+                                name="openmindConvo"
+                                value={value}
+                                checked={openmindConvo === value}
+                                onChange={() => setopenmindConvo(value)}
+                                />
+                                {/* <p>{value}</p> */}
+                                <p>{openminded_options[value-1]}</p>
+                            </div>
+                            );
+                        })}
+                    </div>
+                    <br></br>
+
+                    <p>During the discussion with other students, how defensive of your opinion did you feel?</p>
+                    <div className="row-centered">
+                        {Array.from({ length: 7 }, (_, i) => {
+                            const value = i + 1;
+                            return (
+                            <div className="likert-item" key={value}>
+                                <input
+                                type="radio"
+                                name="defensiveConvo"
+                                value={value}
+                                checked={defensiveConvo === value}
+                                onChange={() => setdefensiveConvo(value)}
+                                />
+                                {/* <p>{value}</p> */}
+                                <p>{defensive_options[value-1]}</p>
+                            </div>
+                            );
+                        })}
+                    </div>
+                    <br></br>
+
+                    <p>During the discussion with other students, how strong did you find the arguments provided by other students to be?</p>
+                    <div className="row-centered">
+                        {Array.from({ length: 7 }, (_, i) => {
+                            const value = i + 1;
+                            return (
+                            <div className="likert-item" key={value}>
+                                <input
+                                type="radio"
+                                name="argumentStrengthConvo"
+                                value={value}
+                                checked={argumentStrengthConvo === value}
+                                onChange={() => setargumentStrengthConvo(value)}
+                                />
+                                {/* <p>{value}</p> */}
+                                <p>{strength_options[value-1]}</p>
                             </div>
                             );
                         })}
