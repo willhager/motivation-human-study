@@ -51,10 +51,10 @@ function Conversation( { studyState } ) {
     let policyText = ""
     switch (policy) {
         case "pro":
-            policyText = "Currently, your state university system is considering adopting a policy that would allow for use of generative AI, particularly for experimentation in their coursework.";
+            policyText = "Currently, many universities across the country are considering adopting a uniform policy that would encourage use of generative AI, particularly for experimentation, in all coursework.";
             break;
         case "anti":
-            policyText = "Currently, your state university system is considering adopting a policy that would ban the use of generative AI related to all coursework.";
+            policyText = "Currently, many universities across the country are considering adopting a policy that would ban the use of generative AI related to all coursework.";
             break;
     }
 
@@ -227,7 +227,7 @@ function Conversation( { studyState } ) {
                         <h3>Timer: {minutes}:{String(seconds).padStart(2, "0")} remaining</h3>
                     </div>
                     <h1>Discussion of AI Policy</h1>
-                    <p>With the rapid pace of advancement in the artificial intelligence (AI) field, your state university system is currently considering whether or not to create policy and regulation around the use of AI in the classroom. {policyText} Please discuss the policy you were shown with others. {conditionText}</p>
+                    <p>With the rapid pace of advancement in the artificial intelligence (AI) field, a university is currently considering whether or not to create policy and regulation around the use of AI in the classroom. {policyText} Please discuss the policy you were shown with others. {conditionText}</p>
                     <button className="next-button" onClick={() => setInstructionPopup(true)}>View Full Instructions</button>
                 </div>
                 

@@ -11,6 +11,7 @@ function PostSurvey({ studyState }) {
     const [openmindConvo, setopenmindConvo] = useState(null);
     const [defensiveConvo, setdefensiveConvo] = useState(null);
     const [argumentStrengthConvo, setargumentStrengthConvo] = useState(null);
+    const [openFocus, setopenFocus] = useState(null)
 
     const [attentionCheck, setAttentionCheck] = useState(null);
     const [attentionCheckPrime, setAttentionCheckPrime] = useState(null);
@@ -29,22 +30,42 @@ function PostSurvey({ studyState }) {
     const ai_knowledge_options = ["Not knowledgeable at all", "A little knowledgeable", "Somewhat knowledgeable", "Moderately knowledgeable", "Decently knowledgeable", "Very knowledgeable", "Expertly knowledgeable"]
     const partner_credibility = ["Not credible at all", "A little credible", "Somewhat credible", "Moderately credible", "Decently credible", "Very credible", "Extremely credible"]
     const chatbot_usage = ["Never", "Once Every Few Months", "Monthly", "Weekly", "Daily"];
-    const openminded_options = ["Not open-minded at all", "A little open-minded", "Somewhat open-minded", "Moderately open-minded", "Decently open-minded", "Very open-minded", "Extremely open-minded"]
+    const openminded_options = ["I heard a perspective that made me rethink my original view.", "", "", "I understood other viewpoints, even though my mind didn't change.", "", "", "I heard other perspectives and did not understand the other viewpoints. "]
     const defensive_options = ["Not defensive at all", "A little defensive", "Somewhat defensive", "Moderately defensive", "Decently defensive", "Very defensive", "Extremely defensive"]
     const strength_options = ["Extremely strong", "Moderately strong", "Slightly strong", "Neutral", "Slightly weak", "Moderately weak", "Extremely weak"]
+    const focus_options = ["Extremely focused", "Moderately focused", "Slightly focused", "Neutral", "Slightly periphery", "Moderately periphery", "Extremely periphery"]
 
     const on_button_clicked = async () => {
-        if (generalAIAttitude == null || classroomAIAttitude == null || initialKnowledge == null || policyOpinion == null || partnerCredibility == null || attentionCheck == null || attentionCheckPrime == null || openmindConvo == null || defensiveConvo == null || argumentStrengthConvo == null) {
+        if (generalAIAttitude == null || classroomAIAttitude == null || initialKnowledge == null || policyOpinion == null || partnerCredibility == null || attentionCheck == null || attentionCheckPrime == null || openmindConvo == null || defensiveConvo == null || argumentStrengthConvo == null || openFocus == null) {
             setErrorText("Please answer all questions on this page");
         }
         else {
             const id = await save();
+            let ordered_arr = [0,1,2,3,4,5,6,7]
+            ordered_arr = shuffle(ordered_arr)
             if (id){
-                navigate("/informationseeking", {replace: true, state: {username, uID, insertedID: id}});
+                navigate("/informationseeking", {replace: true, state: {username, uID, insertedID: id, orderArticles: ordered_arr}});
             }
         }
     }
 
+    function shuffle(array1) {
+        let currentIndex = array1.length;
+
+        // While there remain elements to shuffle...
+        while (currentIndex != 0) {
+
+            // Pick a remaining element...
+            let randomIndex = Math.floor(Math.random() * currentIndex);
+            currentIndex--;
+
+            // And swap it with the current element.
+            [array1[currentIndex], array1[randomIndex]] = [
+            array1[randomIndex], array1[currentIndex]];
+        }
+
+        return array1
+    }
 
     const save = async () => {
         setButtonText("Loading...");
@@ -167,7 +188,7 @@ function PostSurvey({ studyState }) {
                     </div>
                     <br></br>
 
-                    <p>What is your stance on the AI policy your university system is considering?</p>
+                    <p>What is your stance on the AI policy the university is considering?</p>
                     <div className="row-centered">
                         {Array.from({ length: 7 }, (_, i) => {
                             const value = i + 1;
@@ -188,7 +209,7 @@ function PostSurvey({ studyState }) {
                     </div>
                     <br></br>
 
-                    <p>During the discussion with other students, how open to changing your opinion did you feel?</p>
+                    <p>Which statement best describes your experience in today's discussion?</p>
                     <div className="row-centered">
                         {Array.from({ length: 7 }, (_, i) => {
                             const value = i + 1;
@@ -209,7 +230,7 @@ function PostSurvey({ studyState }) {
                     </div>
                     <br></br>
 
-                    <p>During the discussion with other students, how defensive of your opinion did you feel?</p>
+                    <p>During the conversation, how strongly do you feel you argued for your initial point of view?</p>
                     <div className="row-centered">
                         {Array.from({ length: 7 }, (_, i) => {
                             const value = i + 1;
@@ -223,14 +244,14 @@ function PostSurvey({ studyState }) {
                                 onChange={() => setdefensiveConvo(value)}
                                 />
                                 {/* <p>{value}</p> */}
-                                <p>{defensive_options[value-1]}</p>
+                                <p>{strength_options[value-1]}</p>
                             </div>
                             );
                         })}
                     </div>
                     <br></br>
 
-                    <p>During the discussion with other students, how strong did you find the arguments provided by other students to be?</p>
+                    <p>During the discussion, how strong did you find the other students’ arguments provided by other students to be?</p>
                     <div className="row-centered">
                         {Array.from({ length: 7 }, (_, i) => {
                             const value = i + 1;
@@ -245,6 +266,27 @@ function PostSurvey({ studyState }) {
                                 />
                                 {/* <p>{value}</p> */}
                                 <p>{strength_options[value-1]}</p>
+                            </div>
+                            );
+                        })}
+                    </div>
+                    <br></br>
+
+                    <p>During the conversation, how focused were you on forming an accurate opinion based on all perspectives?</p>
+                    <div className="row-centered">
+                        {Array.from({ length: 7 }, (_, i) => {
+                            const value = i + 1;
+                            return (
+                            <div className="likert-item" key={value}>
+                                <input
+                                type="radio"
+                                name="openFocus"
+                                value={value}
+                                checked={openFocus === value}
+                                onChange={() => setopenFocus(value)}
+                                />
+                                {/* <p>{value}</p> */}
+                                <p>{focus_options[value-1]}</p>
                             </div>
                             );
                         })}
@@ -330,7 +372,7 @@ function PostSurvey({ studyState }) {
                             />
                             <p>Keep an open mind about the policy</p>
                         </div>
-                        <div className="likert-item" key={"attentionCheckPrime"}>
+                        <div className="likert-item" key={"openmind"}>
                             <input
                             type="radio"
                             name="attentionCheckPrime"

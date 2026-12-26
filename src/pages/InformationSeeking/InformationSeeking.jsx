@@ -21,7 +21,7 @@ function InformationSeeking({ studyState }) {
     const [anti3, setanti3] = useState(false);
     const anti3_article = "'The Anti-A.I. Campus Movement Is Growing'"
     const [anti4, setanti4] = useState(false);
-    const anti4_article = "'Ten Cons of Using AI in Social Work'"
+    const anti4_article = "'Ten Cons of Using AI in School Work'"
 
     const [no, setno] = useState(false);
     const nochoice = "I would not receive information from any of these."
@@ -30,9 +30,41 @@ function InformationSeeking({ studyState }) {
 
     const navigate = useNavigate();
     const state = useLocation();
-    const {username, uID, insertedID} = state.state;
+    const {username, uID, insertedID, orderArticles} = state.state;
 
-    
+    let order_articles_title = ["'How AI Is Changing Higher Education For the Better'", "'Chatbot TAs, coding on the fly: Here's how these educators weave AI into their classrooms'", "'Supplementing Learning When Needed: The Role A.I. Should Have in Schools'", "'AI Can Add, Not Just Subtract, From Learning'", "'The risks of AI in schools outweigh the benefits'", "'AI is changing how students learn — or avoid learning'", "'The Anti-A.I. Campus Movement Is Growing'", "'Ten Cons of Using AI in School Work'"]
+    let order_set = [pro1, pro2, pro3, pro4, anti1, anti2, anti3, anti4]
+    let order_functions = [setpro1, setpro2, setpro3, setpro4, setanti1, setanti2, setanti3, setanti4]
+
+
+    function shuffle(oa, array1, array2, array3) {
+        console.log(oa)
+        
+        // While there remain elements to shuffle...
+        let updated_arr1 = []
+        let updated_arr2 = []
+        let updated_arr3 = []
+        for (var i = 0; i < oa.length; i++){
+            let currentIndex = oa[i]
+
+            updated_arr1.push(array1[currentIndex])
+
+            updated_arr2.push(array2[currentIndex])
+
+            updated_arr3.push(array3[currentIndex])
+        }
+
+        return [updated_arr1, updated_arr2, updated_arr3]
+    }
+
+    // Used like so
+    console.log(orderArticles)
+    const sorted = shuffle(orderArticles, order_articles_title, order_set, order_functions);
+    const set_articles = sorted[0]
+    const set_vars = sorted[1]
+    const set_func = sorted[2]
+    console.log(order_articles_title);
+
     const on_button_clicked = async () => {
         let count_selected = 0
 
@@ -131,103 +163,105 @@ function InformationSeeking({ studyState }) {
                 <div className="box-internal">
 
                     <p>If you were seeking more information about the topic, which of the following articles would you choose based on the headline? (select up to 4):</p>
-                    <div className="row-centered">
-                        <label key={pro1}>
-                        <input
-                            type="checkbox"
-                            checked={pro1 == true}
-                            onChange={() => setpro1(!pro1)}
-                        />
-                        {pro1_article}
-                        </label>
-                    </div>
-                    <p></p>
-                    <div className="row-centered">
-                        <label key={anti1}>
-                        <input
-                            type="checkbox"
-                            checked={anti1 == true}
-                            onChange={() => setanti1(!anti1)}
-                        />
-                        {anti1_article}
-                        </label>
-                    </div>
-                    <p></p>
-                    <div className="row-centered">
-                        <label key={pro2}>
-                        <input
-                            type="checkbox"
-                            checked={pro2 == true}
-                            onChange={() => setpro2(!pro2)}
-                        />
-                        {pro2_article}
-                        </label>
-                    </div>
-                    <p></p>
-                    <div className="row-centered">
-                        <label key={anti2}>
-                        <input
-                            type="checkbox"
-                            checked={anti2 == true}
-                            onChange={() => setanti2(!anti2)}
-                        />
-                        {anti2_article}
-                        </label>
-                    </div>
-                    <p></p>
-                    <div className="row-centered">
-                        <label key={pro3}>
-                        <input
-                            type="checkbox"
-                            checked={pro3 == true}
-                            onChange={() => setpro3(!pro3)}
-                        />
-                        {pro3_article}
-                        </label>
-                    </div>
-                    <p></p>
-                    <div className="row-centered">
-                        <label key={anti3}>
-                        <input
-                            type="checkbox"
-                            checked={anti3 == true}
-                            onChange={() => setanti3(!anti3)}
-                        />
-                        {anti3_article}
-                        </label>
-                    </div>
-                    <p></p>
-                    <div className="row-centered">
-                        <label key={pro4}>
-                        <input
-                            type="checkbox"
-                            checked={pro4 == true}
-                            onChange={() => setpro4(!pro4)}
-                        />
-                        {pro4_article}
-                        </label>
-                    </div>
-                    <p></p>
-                    <div className="row-centered">
-                        <label key={anti4}>
-                        <input
-                            type="checkbox"
-                            checked={anti4 == true}
-                            onChange={() => setanti4(!anti4)}
-                        />
-                        {anti4_article}
-                        </label>
-                    </div>
-                    <p></p>
-                    <div className="row-centered">
-                        <label key={no}>
-                        <input
-                            type="checkbox"
-                            checked={no == true}
-                            onChange={() => setno(!no)}
-                        />
-                        {nochoice}
-                        </label>
+                    <div class="jumble-proanti">
+                        <div className="row-centered">
+                            <label key={set_vars[0]}>
+                            <input
+                                type="checkbox"
+                                checked={set_vars[0] == true}
+                                onChange={() => set_func[0](!set_vars[0])}
+                            />
+                            {set_articles[0]}
+                            </label>
+                        </div>
+                        <p></p>
+                        <div className="row-centered">
+                            <label key={set_vars[1]}>
+                            <input
+                                type="checkbox"
+                                checked={set_vars[1] == true}
+                                onChange={() => set_func[1](!set_vars[1])}
+                            />
+                            {set_articles[1]}
+                            </label>
+                        </div>
+                        <p></p>
+                        <div className="row-centered">
+                            <label key={set_vars[2]}>
+                            <input
+                                type="checkbox"
+                                checked={set_vars[2] == true}
+                                onChange={() => set_func[2](!set_vars[2])}
+                            />
+                            {set_articles[2]}
+                            </label>
+                        </div>
+                        <p></p>
+                        <div className="row-centered">
+                            <label key={set_vars[3]}>
+                            <input
+                                type="checkbox"
+                                checked={set_vars[3] == true}
+                                onChange={() => set_func[3](!set_vars[3])}
+                            />
+                            {set_articles[3]}
+                            </label>
+                        </div>
+                        <p></p>
+                        <div className="row-centered">
+                            <label key={set_vars[4]}>
+                            <input
+                                type="checkbox"
+                                checked={set_vars[4] == true}
+                                onChange={() => set_func[4](!set_vars[4])}
+                            />
+                            {set_articles[4]}
+                            </label>
+                        </div>
+                        <p></p>
+                        <div className="row-centered">
+                            <label key={set_vars[5]}>
+                            <input
+                                type="checkbox"
+                                checked={set_vars[5] == true}
+                                onChange={() => set_func[5](!set_vars[5])}
+                            />
+                            {set_articles[5]}
+                            </label>
+                        </div>
+                        <p></p>
+                        <div className="row-centered">
+                            <label key={set_vars[6]}>
+                            <input
+                                type="checkbox"
+                                checked={set_vars[6] == true}
+                                onChange={() => set_func[6](!set_vars[6])}
+                            />
+                            {set_articles[6]}
+                            </label>
+                        </div>
+                        <p></p>
+                        <div className="row-centered">
+                            <label key={set_vars[7]}>
+                            <input
+                                type="checkbox"
+                                checked={set_vars[7] == true}
+                                onChange={() => set_func[7](!set_vars[7])}
+                            />
+                            {set_articles[7]}
+                            </label>
+                        </div>
+                        <p></p>
+                        <div className="row-centered">
+                            <label key={no}>
+                            <input
+                                type="checkbox"
+                                checked={no == true}
+                                onChange={() => setno(!no)}
+                            />
+                            {nochoice}
+                            </label>
+                        </div>
                     </div>
                     <button className="next-button" id="next-button" onClick={on_button_clicked} disabled={buttonText === "Loading..."}>{buttonText}</button>
                     <h2 className="error-message">{errorText}</h2>
