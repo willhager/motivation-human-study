@@ -92,6 +92,7 @@ function PostSurvey({ studyState }) {
                     openmindConvo,
                     defensiveConvo,
                     argumentStrengthConvo,
+                    openFocus,
                     partnerCredibility,
                     chatbotUsage,
                     attentionCheck,

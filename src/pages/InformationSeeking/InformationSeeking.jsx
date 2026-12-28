@@ -127,6 +127,7 @@ function InformationSeeking({ studyState }) {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
+                    shuffled_order: orderArticles,
                     pro1,
                     pro2,
                     pro3,
